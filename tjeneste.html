@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Førerkort klasse B i Stavanger | Focus Trafikkskole</title>
+<meta name="description" content="Førerkort for bil i Stavanger. Automatgir, faste priser og erfarne trafikklærere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proto.css">
+<style>
+.hero.c{align-items:center;text-align:center}
+.hero.c h1,.hero.c .lead{margin-inline:auto}
+.hero.c .status{justify-content:center}
+.hero.c .act{justify-content:center}
+.hero.c::after{background:radial-gradient(ellipse at center,rgba(6,22,30,.35),rgba(6,22,30,.85))}
+.hero .tagline{margin-top:28px;font-size:15px;color:#d7e4e8}
+.hero .tagline b{color:#fff;font-weight:600}
+.st{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,96px)}
+.nums div{border-top:2px solid var(--ink);padding-top:20px}
+.nums b{display:block;font:700 clamp(30px,3.6vw,52px)/1 "Inter Tight";letter-spacing:-.04em;white-space:nowrap}
+.nums span{display:block;margin-top:10px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.st{grid-template-columns:1fr}.nums{grid-template-columns:1fr;gap:12px}}
+/* bil: road */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:34px;height:2px;background:repeating-linear-gradient(90deg,#ffffff70 0 28px,transparent 28px 46px)}
+.road>div{padding-right:28px;position:relative}
+.road .k{font:700 clamp(54px,6vw,84px)/1 "Inter Tight";letter-spacing:-.05em;color:#fff;background:var(--navy);display:inline-block;padding-right:16px}
+.road h3{margin:22px 0 10px;color:#fff}
+.road p{color:var(--mute);font-size:15px}
+.road .p{margin-top:16px;color:#fff;font-weight:600;white-space:nowrap}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr;row-gap:48px}.road::before{display:none}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+/* price list */
+.pl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
+.big{font:700 clamp(56px,7vw,104px)/1 "Inter Tight";letter-spacing:-.05em;white-space:nowrap;margin-top:20px}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.rows div:last-child{border-bottom:1px solid var(--line)}
+.rows span:last-child{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.pl{grid-template-columns:1fr}}
+/* tilhenger: checker */
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);margin-top:clamp(48px,6vw,80px)}
+.sl{display:grid;gap:40px;align-content:start}
+.sl label{display:grid;gap:14px;font-weight:500}
+.sl .row{display:flex;justify-content:space-between;align-items:baseline}
+.sl output{font:700 clamp(28px,2.6vw,38px)/1 "Inter Tight";letter-spacing:-.03em;white-space:nowrap}
+.sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:#ffffff40;outline-offset:8px}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 0 6px #ffffff22}
+.sl input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.pre button{min-height:40px;padding:0 16px;border-radius:999px;border:0;box-shadow:inset 0 0 0 1.5px #ffffff50;background:none;color:#fff;font:500 14px Inter;cursor:pointer}
+.pre button:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.ans{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-left:clamp(0px,4vw,64px);border-left:1px solid #1d4352}
+.ans .cls{font:800 clamp(96px,13vw,190px)/.85 "Inter Tight";letter-spacing:-.06em;color:#fff;transition:opacity .3s}
+.ans h3{color:#fff;margin-top:20px}
+.ans p{color:var(--mute);margin-top:10px;max-width:42ch}
+.meter{position:relative;height:4px;background:linear-gradient(90deg,#3d7f8f 0 50%,#9db5bf 50% 60.7%,var(--or) 60.7%);margin-top:8px}
+.meter i{position:absolute;top:-8px;width:2px;height:20px;background:#fff;transition:left .4s var(--ease)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:860px){.chk{grid-template-columns:1fr}.ans{border-left:0;padding-left:0;border-top:1px solid #1d4352;padding-top:32px}}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:clamp(48px,6vw,80px)}
+.cmp>div{padding:clamp(28px,4vw,56px) 0}
+.cmp>div+div{padding-left:clamp(24px,5vw,80px);border-left:1px solid var(--line)}
+.cmp .big{margin-top:0}
+.cmp ul{list-style:none;margin:28px 0 0;padding:0}
+.cmp li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.cmp li span:first-child{color:var(--soft)}
+.cmp li span:last-child{font-weight:600;text-align:right}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}.cmp>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+/* mc: ladder */
+.lad{margin-top:clamp(48px,6vw,80px)}
+.lad>div{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.4fr) auto;gap:24px;align-items:center;padding:clamp(20px,2.4vw,32px) 0;border-top:1px solid #1d4352}
+.lad>div:last-child{border-bottom:1px solid #1d4352}
+.lad .c{font:800 clamp(56px,8vw,120px)/.9 "Inter Tight";letter-spacing:-.05em;color:#fff}
+.lad b{display:block;color:#fff;font-size:clamp(18px,1.6vw,22px)}
+.lad span{color:var(--mute);font-size:15px}
+.lad .age{font:700 clamp(26px,2.6vw,40px)/1 "Inter Tight";color:#fff;white-space:nowrap;text-align:right}
+.lad .age small{display:block;font:500 13px Inter;color:var(--mute);margin-top:6px}
+@media(max-width:600px){.lad>div{grid-template-columns:auto 1fr}.lad .age{grid-column:1/-1;text-align:left}.lad .age small{display:inline;margin-left:8px}}
+/* bobil: two paths */
+.paths{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(48px,6vw,80px)}
+.paths>div{padding:clamp(28px,4vw,56px) clamp(0px,4vw,56px) clamp(28px,4vw,56px) 0}
+.paths>div+div{padding-left:clamp(24px,4vw,56px);border-left:1px solid #1d4352}
+.paths .w{font:800 clamp(52px,7vw,104px)/.9 "Inter Tight";letter-spacing:-.05em;color:#fff}
+.paths .w small{font-size:.38em;letter-spacing:-.02em;margin-left:6px}
+.paths h3{color:#fff;margin:24px 0 12px}
+.paths p{color:var(--mute)}
+.note{margin-top:48px;padding-top:28px;border-top:1px solid #1d4352;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:baseline;color:var(--mute)}
+.note b{color:#fff}
+@media(max-width:700px){.paths{grid-template-columns:1fr}.paths>div+div{padding-left:0;border-left:0;border-top:1px solid #1d4352}}
+/* cta + next */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+@media(max-width:860px){.cta{grid-template-columns:1fr}}
+.next{position:relative;display:block;height:min(70svh,620px);overflow:hidden;color:#fff;text-decoration:none}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.next:hover img{transform:scale(1.04)}
+.next::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,22,30,.8),rgba(6,22,30,.1))}
+.next .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}
+.next span{font-size:15px;color:#d7e4e8}
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
+@media(max-width:860px){.faqw{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="tjeneste">
+<main id="app"></main>
+<script src="i18n.js"></script>
+<script src="proto.js"></script>
+<script>
+{
+const S={
+bil:{nav:'Bil',img:'img/elev-vindu.webp',alt:'Smilende elev i førersetet',title:'Førerkort klasse B i Stavanger | Focus Trafikkskole',meta:'Førerkort for bil i Stavanger. Automatgir, faste priser og erfarne trafikklærere.',
+h1:'Bil.',sub:'Førerkort klasse B, fra første time til førerprøven.',tag:['Obligatorisk fra','kr 19 355'],cta:'Book time',status:'now',
+st:'Automat, faste priser og en plan fra dag én.',stp:'Opplæringen følger fire trinn. Her er hva som er obligatorisk, og hva det koster.',
+nums:[['kr 19 355','obligatorisk, trinn 2 til 4'],['Automat','all opplæring på bil'],['16 år','øvelseskjøring etter grunnkurs']],
+mod:'road',
+price:{lab:'Obligatoriske deler, trinn 2 til 4',big:'kr 19 355',rows:[['Kjøretime, 45 min','kr 875'],['Forbikjøring, 135 min','kr 2 625'],['Kjøretentamen, 90 min','kr 1 750'],['Leie av bil til førerprøven','kr 2 625']],note:'Kjøretimer og førerprøve på lørdager koster 30 % mer.'},
+faq:[['Hva koster førerkortet totalt?','Med dagens priser og 20 til 30 vanlige timer utover det obligatoriske blir totalen rundt kr 48 000 til 57 000, pluss gebyrer til Statens vegvesen. Se regneeksempelet på prissiden.'],['Hvor mange timer må jeg beregne?','Gjennomsnittet bruker omtrent 40 timer. Det er svært sjelden at man klarer seg med bare det obligatoriske.'],['Kjører dere kveld og helg?','Vanlig arbeidstid er 08 til 16. Planlegger du 4 til 6 uker frem, finner vi som regel tider som passer.'],['Hvor møter jeg?','I hovedsak på kontoret i Madlaveien 12. Henting andre steder kan avtales med læreren.'],['Hvordan betaler jeg?','Via Tabs, med Vipps eller nettbank. Der har du full oversikt over timer og betalinger.']],
+q:['Hvor langt har du kommet?',['Ikke startet','Har grunnkurs','Øvelseskjører','Snart prøve']],next:'mc'},
+mc:{nav:'MC',img:'img/mc-kveld.webp',alt:'Motorsyklist på landevei i kveldslys',title:'MC-lappen i Stavanger | Alle klasser | Focus Trafikkskole',meta:'MC-opplæring i Stavanger for AM146, A1, A2 og A. Meld interesse hos Focus Trafikkskole.',
+h1:'MC.',sub:'Fra moped til tung motorsykkel. Alle klasser, ett sted.',tag:['Ikke mulig å booke ennå.','Meld interesse, så gir vi deg beskjed først.'],cta:'Meld interesse',status:'soon',
+nums:[['Kommer snart','MC-opplæring er ikke startet ennå'],['Ikke fastsatt','oppstartsdato'],['4 klasser','planlagt: AM146, A1, A2 og A']],
+st:'Klassene bygger på hverandre. Alderen avgjør hvor du starter.',stp:'Velg klassen som passer alderen og erfaringen din. Vi hjelper deg å planlegge veien videre.',
+mod:'ladder',
+price:{lab:'Priser',big:'Kommer',rows:[],note:'MC-opplæringen er ikke startet, og oppstartsdato og priser er ikke fastsatt. Meld interesse, så gir vi deg beskjed først.'},
+faq:[['Hvilken klasse skal jeg velge?','Det avhenger av alder og erfaring. Se oversikten over, eller spør oss.'],['Kan jeg ta MC uten førerkort for bil?','Ja, men du må ha fullført trafikalt grunnkurs.'],['Kan jeg gå fra A2 til A?','Ja. Med to års erfaring på A2 kan du ta klasse A fra 20 år.'],['Kan jeg booke MC-timer nå?','Nei, ikke ennå. MC-opplæringen er under planlegging. Meld interesse, så får du beskjed så snart du kan booke.'],['Når starter MC-opplæringen?','Oppstartsdato er ikke fastsatt. Alle som melder interesse får beskjed først.']],
+q:['Hvilken klasse er du interessert i?',['AM146','A1','A2','A','Vet ikke']],next:'tilhenger'},
+tilhenger:{nav:'Tilhenger',img:'img/tilhenger-suv.webp',alt:'Bil med tilhenger',title:'Tilhengerlappen BE og B96 i Stavanger | Focus Trafikkskole',meta:'Trenger du BE eller B96? Sjekk på ett minutt, og ta tilhengerlappen hos Focus Trafikkskole i Stavanger.',
+h1:'Tilhenger.',sub:'Campingvogn, båt eller hest. Finn ut om du trenger BE eller B96.',tag:['Obligatorisk fra','kr 6 200'],cta:'Book tilhengerkurs',status:'now',
+st:'Mange trenger tilhengerlappen uten å vite det.',stp:'Det er tillatt totalvekt i vognkortene som avgjør, ikke hva du faktisk laster. Sjekk her.',
+nums:[['kr 6 200','alt obligatorisk'],['B96','krever ingen førerprøve'],['7 timer','obligatorisk opplæring']],
+mod:'checker',
+price:{lab:'Samlet pris for alt som er obligatorisk',big:'kr 6 200',rows:[['Trinnvurdering trinn 2, 45 min','kr 975'],['Trinnvurdering trinn 3, 60 min','kr 1 300'],['Sikkerhetskurs på veg, 135 min','kr 2 925'],['Lastsikringskurs, 90 min','kr 1 000'],['Ekstra kjøretime BE, 45 min','kr 975'],['Førerprøve BE, leie av bil og henger','kr 2 925']],note:'Førerprøve og kjøretimer på lørdager koster 30 % mer.'},
+faq:[['Hvor finner jeg vekten?','Se etter «tillatt totalvekt» i vognkortet til bilen og til hengeren.'],['Må jeg ta førerprøve for B96?','Nei. B96 krever bare den obligatoriske opplæringen. BE krever i tillegg førerprøve.'],['Hva kan jeg kjøre med BE?','Vogntog opptil 7 000 kg, med bil og henger på inntil 3 500 kg hver.'],['Hva kan jeg kjøre med B96?','Vogntog opptil 4 250 kg, der bilen ikke er tyngre enn 3 500 kg.']],
+q:['Hva skal du trekke?',['Campingvogn','Båthenger','Hestehenger','Annet']],next:'bobil'},
+bobil:{nav:'Bobil',img:'img/bobil-vei.webp',alt:'Bobil på vei gjennom fjellandskap',title:'Bobilkurs og førerkort for bobil | Stavanger | Focus Trafikkskole',meta:'Kjør stor bobil trygt. Bobilkurs for deg med klasse B, og klasse C1 for bobiler over 3 500 kg.',
+h1:'Bobil.',sub:'Kjør stor bobil med ro i kroppen, uansett hvor veien går.',tag:['Ikke mulig å booke ennå.','Meld interesse, så gir vi deg beskjed først.'],cta:'Meld interesse',status:'soon',
+nums:[['Kommer snart','bobilkurs er ikke startet ennå'],['Ikke fastsatt','oppstartsdato'],['To spor','bobilkurs og klasse C1, planlagt']],
+st:'Vekten avgjør hvilket førerkort du trenger.',stp:'Se etter tillatt totalvekt i vognkortet til bobilen. Den bestemmer veien videre.',
+mod:'paths',
+price:{lab:'Priser',big:'Kommer',rows:[],note:'Bobilkurset er ikke startet, og oppstartsdato og priser er ikke fastsatt. Meld interesse, så gir vi deg beskjed først.'},
+faq:[['Hvilket førerkort trenger jeg for bobil?','Med klasse B kan du kjøre bobil med tillatt totalvekt inntil 3 500 kg. Over det trenger du klasse C1.'],['Hva er de nye 4 250 kg-reglene?','Det er foreslått at bobiler opptil 4 250 kg kan kjøres med klasse B, med planlagt oppstart i 2029. Reglene er ikke endelig vedtatt.'],['Kan jeg booke bobilkurs nå?','Nei, ikke ennå. Kurset er under planlegging. Meld interesse, så får du beskjed så snart du kan booke.'],['Hva inneholder bobilkurset?','Planlagt innhold er rygging, svinger, parkering, vekt og last. Endelig innhold og pris publiseres når kurset starter.']],
+q:['Hvor tung er bobilen?',['Under 3 500 kg','Over 3 500 kg','Vet ikke']],next:'bil'}
+};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MOD={
+road:()=>`<section class="sec navy"><div class="wrap"><h2>Fire trinn til førerkortet.</h2>
+<div class="road">
+<div><span class="k">1</span><h3>Trafikalt grunnkurs</h3><p>Grunnkurs, trafikant i mørket og førstehjelp. Kreves før øvelseskjøring.</p><div class="p"><a href="kurs.html#grunnkurs" style="color:#fff">Kurspakke kr 4 000</a></div></div>
+<div><span class="k">2</span><h3>Grunnleggende kjøring</h3><p>Bilen, kjøreteknikk og de første kilometerne i trafikken.</p><div class="p">Trinnvurdering kr 875</div></div>
+<div><span class="k">3</span><h3>Trafikal del</h3><p>Variert trafikk og sikkerhetskurs på øvingsbane.</p><div class="p">kr 6 800 + kr 1 165</div></div>
+<div><span class="k">4</span><h3>Avsluttende opplæring</h3><p>Landevei, planlegging og refleksjon. Så venter førerprøven.</p><div class="p">kr 10 515</div></div>
+</div></div></section>`,
+checker:()=>`<section class="sec navy" id="sjekk"><div class="wrap"><h2>BE eller B96?</h2><p class="lead" style="margin-top:20px">Bruk tallene for tillatt totalvekt fra vognkortene.</p>
+<div class="chk"><div class="sl">
+<div class="pre" aria-label="Typiske hengere"><button type="button" data-h="750">Varehenger</button><button type="button" data-h="1000">Båthenger</button><button type="button" data-h="1500">Campingvogn</button><button type="button" data-h="2000">Hestehenger</button><button type="button" data-h="2500">Stor campingvogn</button></div>
+<label for="w-bil"><span class="row"><span>Bilen</span><output id="o-bil"></output></span><input type="range" id="w-bil" min="1200" max="3500" step="50" value="2200"></label>
+<label for="w-hen"><span class="row"><span>Hengeren</span><output id="o-hen"></output></span><input type="range" id="w-hen" min="300" max="3500" step="50" value="1500"></label>
+<div><div class="row" style="display:flex;justify-content:space-between;font-size:15px;color:var(--mute)"><span>Samlet</span><b id="r-sum" style="color:#fff"></b></div><div class="meter"><i id="r-pin"></i></div><div class="ticks"><span>0</span><span>3 500</span><span>4 250</span><span>7 000 kg</span></div></div>
+</div>
+<div class="ans" aria-live="polite"><div><div class="cls" id="r-cls">B96</div><h3 id="r-h"></h3><p id="r-p"></p></div><div><a class="btn" id="r-cta" href="#book">Book B96-kurs</a><p class="small" style="margin-top:16px">Veiledende. Sjekk også hvor tung henger bilen har lov å trekke.</p></div></div>
+</div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><h2>To klasser. Én forskjell.</h2><div class="cmp">
+<div><div class="big">B96</div><ul><li><span>Maks samlet vekt</span><span>4 250 kg</span></li><li><span>Opplæring</span><span>Obligatorisk</span></li><li><span>Førerprøve</span><span>Nei</span></li></ul></div>
+<div><div class="big">BE</div><ul><li><span>Maks samlet vekt</span><span>7 000 kg</span></li><li><span>Opplæring</span><span>Obligatorisk</span></li><li><span>Førerprøve</span><span>Ja</span></li></ul></div>
+</div></div></section>`,
+ladder:()=>`<section class="sec navy"><div class="wrap"><h2>Planlagte klasser.</h2><p class="lead" style="margin-top:20px">Vi planlegger å tilby alle fire klassene. Endelig tilbud publiseres ved oppstart.</p>
+<div class="lad">
+<div><span class="c">AM146</span><div><b>Moped</b><span>Inntil 45 km/t</span></div><div class="age">16 år</div></div>
+<div><span class="c">A1</span><div><b>Lett motorsykkel</b><span>Inntil 125 cc og 11 kW</span></div><div class="age">16 år</div></div>
+<div><span class="c">A2</span><div><b>Mellomtung motorsykkel</b><span>Inntil 35 kW</span></div><div class="age">18 år</div></div>
+<div><span class="c">A</span><div><b>Tung motorsykkel</b><span>Ingen effektgrense</span></div><div class="age">24 år<small>20 år med to års A2</small></div></div>
+</div></div></section>`,
+paths:()=>`<section class="sec navy"><div class="wrap"><h2>Planlagt tilbud.</h2><p class="lead" style="margin-top:20px">Endelig kursinnhold og pris publiseres når bobiltilbudet starter.</p>
+<div class="paths">
+<div><div class="w">≤ 3 500<small>kg</small></div><h3>Bobilkurs</h3><p>Du har lov til å kjøre med klasse B, men vil føle deg trygg. Rygging, svinger, parkering, vekt og last.</p></div>
+<div><div class="w">&gt; 3 500<small>kg</small></div><h3>Klasse C1</h3><p>For de tyngste bobilene. Full opplæring med teoriprøve og førerprøve.</p></div>
+</div>
+<div class="note"><span><b>Foreslått fra 2029:</b> bobiler opptil 4 250 kg med klasse B.</span><a class="go" href="regler.html" style="color:#fff">Les om de nye reglene</a></div>
+</div></section>`};
+function render(){
+const key=S[location.hash.slice(1)]?location.hash.slice(1):'bil';const d=S[key];const n=S[d.next];
+document.title=d.title;document.querySelector('meta[name=description]').setAttribute('content',d.meta);
+document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='tjeneste.html#'+key));
+const pr=d.price;
+document.getElementById('app').innerHTML=`
+<section class="hero ${d.hc||''}"><img src="${d.img}" alt="${esc(d.alt)}"><div class="wrap">
+<p class="crumb rise" style="color:#d7e4e8"><a href="index.html">Hjem</a> / <span>Førerkort</span> / <span>${esc(d.nav)}</span></p><span class="status ${d.status} rise">${d.status==='now'?'Tilgjengelig nå':'Kommer snart'}</span><h1 class="xl rise">${esc(d.h1)}</h1><p class="lead rise2">${esc(d.sub)}</p>
+<div class="act rise2"><a class="btn" href="${d.status==='soon'?'#book':'book.html#'+(key==='bil'?'bil':'tilhenger')}">${esc(d.cta)}</a></div>
+<p class="tagline rise2">${esc(d.tag[0])} <b>${esc(d.tag[1])}</b></p></div></section>
+<section class="sec"><div class="wrap"><div class="st"><h2>${esc(d.st)}</h2><p class="lead">${esc(d.stp)}</p></div>
+${d.nums?`<div class="nums">${d.nums.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></section>
+${MOD[d.mod]()}
+${pr.rows.length?`<section class="sec"><div class="wrap pl"><div><p class="small">${esc(pr.lab)}</p><div class="big">${esc(pr.big)}</div><p class="lead" style="margin-top:24px">${esc(pr.note)}</p></div>
+<div class="rows">${pr.rows.map(r=>`<div><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div></section>`:''}
+<section class="sec paper"><div class="wrap faqw"><h2>Spørsmål.</h2><div class="faq">${d.faq.map(q=>`<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}<p style="margin-top:28px"><a class="go" href="faq.html">Alle spørsmål og svar</a></p></div></div></section>
+<section class="sec navy" id="book"><div class="wrap cta"><div><h2>${esc(d.cta)}.</h2><p class="lead" style="margin-top:20px">${esc(pr.rows.length?'Fyll inn to felt, så tar vi kontakt.':pr.note)}</p>${d.status==='now'?'<p style="margin-top:28px"><a class="go" href="https://focustrafikkskole.tabs.no/kalender">Eller åpne bookingkalenderen hos Tabs</a></p>':''}</div>
+<form class="form" data-kind="${d.status==='soon'?'interest':'enquiry'}" aria-label="${esc(d.cta)}"><div class="fields form">
+<fieldset class="pick"><legend>${esc(d.q[0])}</legend>${d.q[1].map((o,i)=>`<label><input type="radio" name="q" id="q${i}"${i?'':' checked'}><span>${esc(o)}</span></label>`).join('')}</fieldset>
+<div class="two"><label>Navn<input id="s-navn" autocomplete="name" required></label><label>Telefon<input id="s-tlf" type="tel" autocomplete="tel" required></label></div>${d.status==='soon'?'<label>E-post, for beskjed om oppstart<input id="s-epost" type="email" autocomplete="email"></label>':''}
+<label class="consent"><input type="checkbox" required><span>Jeg godtar at Focus Trafikkskole kontakter meg om dette. <a href="personvern.html">Personvern</a></span></label><div style="margin-top:12px"><button class="btn">${d.status==='soon'?'Meld interesse':'Send'}</button></div></div><div class="done"></div></form></div></section>
+<a class="next" href="#${d.next}"><img src="${n.img}" alt=""><div class="wrap"><span>Neste</span><div class="xl" style="font:700 clamp(52px,9vw,132px)/.95 'Inter Tight';letter-spacing:-.045em">${esc(n.h1)}</div></div></a>`;
+if(d.mod==='checker')checker();
+}
+function checker(){
+const b=document.getElementById('w-bil'),h=document.getElementById('w-hen'),$=id=>document.getElementById(id);
+const nf=n=>n.toLocaleString('nb-NO').replace(/\s/g,' ')+' kg';
+const up=()=>{const vb=+b.value,vh=+h.value,s=vb+vh;$('o-bil').textContent=nf(vb);$('o-hen').textContent=nf(vh);$('r-sum').textContent=nf(s);$('r-pin').style.left=Math.min(s/7000*100,99.6)+'%';
+let c,t,p,cta;
+if(vh<=750||s<=3500){c='B';t='Du trenger ingen ekstra klasse';p='Med klasse B kan du trekke denne hengeren.';cta='Book kjøretime med henger'}
+else if(s<=4250){c='B96';t='Du trenger B96';p='Samlet vekt er under 4 250 kg. Ingen førerprøve.';cta='Book B96-kurs'}
+else{c='BE';t='Du trenger BE';p='Samlet vekt er over 4 250 kg. BE gir rett til 7 000 kg.';cta='Book BE-kurs'}
+$('r-cls').textContent=c;$('r-h').textContent=t;$('r-p').textContent=p;$('r-cta').textContent=cta};
+b.oninput=up;h.oninput=up;document.querySelectorAll('.pre button').forEach(x=>x.onclick=()=>{h.value=x.dataset.h;up()});up();
+}
+render();
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(!S[k])return;render();scrollTo({top:0,behavior:'instant'})});
+}
+</script>
+</body>
+</html>
